@@ -1,0 +1,1683 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_heavy_overlay_count_high",
+        "severity": "warning",
+        "message": "This composition has 29 elements carrying \"heavy overlay\" CSS (filter:blur, radial-gradient, or clip-path). Field signal: a composition with ~40 such elements (including opacity:0 / visibility:hidden ones) captures solid-black for the first ~half of the render, recovering near the end. Reproduces identically via drawElement, forced screenshot capture, and snapshot, so the capture layer itself is the offender (not encoder/mux). Independent of duration. Presence alone matters; only display:none elements are excluded here.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes / transitions into separate .html files under compositions/ and concat the pieces (FFmpeg or the runtime's slideshow) so each capture only sees a small subset of heavy overlays at once. Even hidden overlays (opacity:0 / visibility:hidden) contribute: either remove truly unused ones from the source or scope them into their own per-transition sub-composition. If an overlay is genuinely inert for the whole clip, use display:none so it never enters the render tree. Field ref ts=1784040753 (#hyperframes-cli-feedback)."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      },
+      {
+        "code": "negative_z_index",
+        "severity": "warning",
+        "message": "`z-index: -1` paints the element behind its nearest stacking context's own content. With no stacking-context ancestor that context is the composition root itself, so an opaque background there hides it entirely: in the DOM, laid out, and absent from the picture. A transparent root leaves it visible. Siblings at `z-index: 0` or above are unaffected.",
+        "selector": ".w .ul",
+        "dataAttributes": {},
+        "sourceFile": "/home/claude/v08/hf/compositions/v10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Give the element's parent a stacking context - `isolation: isolate` is the cheapest, and `transform`, `filter`, `opacity` below 1, `contain: paint` and `will-change` all work too. The negative-z child then paints above that parent's background and renders normally. Or express paint order through DOM order - an earlier sibling paints behind a later one - and raise the elements that should sit in front rather than lowering this one."
+      }
+    ],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 24,
+    "infoCount": 13,
+    "findings": [
+      {
+        "selector": "#brand",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 481.86,
+          "y": 162.5,
+          "width": 196.28,
+          "height": 59
+        },
+        "time": 2.684,
+        "rect": {
+          "left": 481.86,
+          "top": 162.5,
+          "right": 678.14,
+          "bottom": 221.5,
+          "width": 196.28,
+          "height": 59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CiviSynq",
+        "message": "<div> \"CiviSynq\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.684,
+        "lastSeen": 45.636,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.684,
+          8.053,
+          13.422,
+          18.791,
+          24.16,
+          29.529,
+          34.898,
+          40.267,
+          45.636
+        ]
+      },
+      {
+        "selector": "div.hero",
+        "dataAttributes": {
+          "data-fx": "slam",
+          "data-t": "0.90",
+          "data-d": "0.5"
+        },
+        "sourceFile": "compositions/v01.html",
+        "bbox": {
+          "x": 153.3,
+          "y": 577.73,
+          "width": 773.38,
+          "height": 185.66
+        },
+        "time": 2.684,
+        "rect": {
+          "left": 153.3,
+          "top": 577.73,
+          "right": 926.68,
+          "bottom": 763.39,
+          "width": 773.38,
+          "height": 185.66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "नियमविरुद्ध!",
+        "message": "<div> \"नियमविरुद्ध!\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.684,
+        "lastSeen": 2.684,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.684
+        ]
+      },
+      {
+        "selector": "div.lay.k-v01 > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v01.html",
+        "bbox": {
+          "x": 93.62,
+          "y": 1147.88,
+          "width": 547.53,
+          "height": 130.87
+        },
+        "time": 2.684,
+        "rect": {
+          "left": 93.62,
+          "top": 1147.88,
+          "right": 641.15,
+          "bottom": 1278.75,
+          "width": 547.53,
+          "height": 130.87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "नगद ज्याला?",
+        "message": "<div> \"नगद ज्याला?\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.684,
+        "lastSeen": 2.684,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.684
+        ]
+      },
+      {
+        "selector": "div.lay.k-v01 > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v01.html",
+        "bbox": {
+          "x": 93.62,
+          "y": 1265.47,
+          "width": 510.74,
+          "height": 130.87
+        },
+        "time": 2.684,
+        "rect": {
+          "left": 93.62,
+          "top": 1265.47,
+          "right": 604.36,
+          "bottom": 1396.34,
+          "width": 510.74,
+          "height": 130.87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "नियमविरुद्ध",
+        "message": "<div> \"नियमविरुद्ध\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.684,
+        "lastSeen": 2.684,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.684
+        ]
+      },
+      {
+        "selector": "#sb0_1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 255.56,
+          "y": 1573,
+          "width": 568.88,
+          "height": 61
+        },
+        "time": 2.684,
+        "rect": {
+          "left": 255.56,
+          "top": 1573,
+          "right": 824.44,
+          "bottom": 1634,
+          "width": 568.88,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "नगदमा ज्याला दिन्छ? अब त्यो",
+        "message": "<div> \"नगदमा ज्याला दिन्छ? अब त्यो\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.684,
+        "lastSeen": 2.684,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.684
+        ]
+      },
+      {
+        "selector": "div.lay.k-v02 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v02.html",
+        "bbox": {
+          "x": 87.69,
+          "y": 1135.12,
+          "width": 587.54,
+          "height": 180.87
+        },
+        "time": 8.053,
+        "rect": {
+          "left": 87.69,
+          "top": 1135.12,
+          "right": 675.23,
+          "bottom": 1315.99,
+          "width": 587.54,
+          "height": 180.87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ज्याला कसरी",
+        "message": "<div> \"ज्याला कसरी\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.053,
+        "lastSeen": 8.053,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.053
+        ]
+      },
+      {
+        "selector": "#sb1_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 325.22,
+          "y": 1573,
+          "width": 429.55,
+          "height": 61
+        },
+        "time": 8.053,
+        "rect": {
+          "left": 325.22,
+          "top": 1573,
+          "right": 754.77,
+          "bottom": 1634,
+          "width": 429.55,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "सरकारी काममा लाग्ने",
+        "message": "<div> \"सरकारी काममा लाग्ने\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.053,
+        "lastSeen": 8.053,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.053
+        ]
+      },
+      {
+        "selector": "div.lay.k-v03 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v03.html",
+        "bbox": {
+          "x": 44.73,
+          "y": 1128.5,
+          "width": 262.61,
+          "height": 222.76
+        },
+        "time": 13.422,
+        "rect": {
+          "left": 44.73,
+          "top": 1128.5,
+          "right": 307.34,
+          "bottom": 1351.26,
+          "width": 262.61,
+          "height": 222.76
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "बैंक",
+        "message": "<div> \"बैंक\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (left and bottom edges), YouTube Shorts (left and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.422,
+        "lastSeen": 18.791,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.422,
+          18.791
+        ]
+      },
+      {
+        "selector": "#sb2_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 236.14,
+          "y": 1573,
+          "width": 607.7,
+          "height": 61
+        },
+        "time": 13.422,
+        "rect": {
+          "left": 236.14,
+          "top": 1573,
+          "right": 843.84,
+          "bottom": 1634,
+          "width": 607.7,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "रोजगारदाताले ज्याला श्रमिकको",
+        "message": "<div> \"रोजगारदाताले ज्याला श्रमिकको\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.422,
+        "lastSeen": 13.422,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.422
+        ]
+      },
+      {
+        "selector": "div.lay.k-v03 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v03.html",
+        "bbox": {
+          "x": 80.33,
+          "y": 1279.13,
+          "width": 179.94,
+          "height": 134.77
+        },
+        "time": 18.791,
+        "rect": {
+          "left": 80.33,
+          "top": 1279.13,
+          "right": 260.27,
+          "bottom": 1413.9,
+          "width": 179.94,
+          "height": 134.77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "मात्र",
+        "message": "<div> \"मात्र\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.791,
+        "lastSeen": 18.791,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.791
+        ]
+      },
+      {
+        "selector": "div.lineitem.hl > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v05.html",
+        "bbox": {
+          "x": 747.42,
+          "y": 827.21,
+          "width": 79.53,
+          "height": 48.5
+        },
+        "time": 24.16,
+        "rect": {
+          "left": 747.42,
+          "top": 827.21,
+          "right": 826.95,
+          "bottom": 875.71,
+          "width": 79.53,
+          "height": 48.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "तयार",
+        "message": "<span> \"तयार\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.16,
+        "lastSeen": 24.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.16
+        ]
+      },
+      {
+        "selector": "div.lay.k-v05 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v05.html",
+        "bbox": {
+          "x": 95.42,
+          "y": 1146.5,
+          "width": 527.37,
+          "height": 130.34
+        },
+        "time": 24.16,
+        "rect": {
+          "left": 95.42,
+          "top": 1146.5,
+          "right": 622.79,
+          "bottom": 1276.84,
+          "width": 527.37,
+          "height": 130.34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "बैंक स्टेटमेन्ट",
+        "message": "<div> \"बैंक स्टेटमेन्ट\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.16,
+        "lastSeen": 24.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.16
+        ]
+      },
+      {
+        "selector": "div.lay.k-v05 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v05.html",
+        "bbox": {
+          "x": 95.42,
+          "y": 1263.61,
+          "width": 254.25,
+          "height": 130.34
+        },
+        "time": 24.16,
+        "rect": {
+          "left": 95.42,
+          "top": 1263.61,
+          "right": 349.67,
+          "bottom": 1393.95,
+          "width": 254.25,
+          "height": 130.34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "प्रमाण",
+        "message": "<div> \"प्रमाण\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.16,
+        "lastSeen": 24.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.16
+        ]
+      },
+      {
+        "selector": "#sb4_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 220.42,
+          "y": 1573,
+          "width": 639.14,
+          "height": 61
+        },
+        "time": 24.16,
+        "rect": {
+          "left": 220.42,
+          "top": 1573,
+          "right": 859.56,
+          "bottom": 1634,
+          "width": 639.14,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "पैसा जम्मा गरेको बैंक स्टेटमेन्ट वा",
+        "message": "<div> \"पैसा जम्मा गरेको बैंक स्टेटमेन्ट वा\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.16,
+        "lastSeen": 24.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.16
+        ]
+      },
+      {
+        "selector": "div.lay.k-v06 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v06.html",
+        "bbox": {
+          "x": 90.36,
+          "y": 1150.37,
+          "width": 652.97,
+          "height": 131.83
+        },
+        "time": 29.529,
+        "rect": {
+          "left": 90.36,
+          "top": 1150.37,
+          "right": 743.33,
+          "bottom": 1282.2,
+          "width": 652.97,
+          "height": 131.83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "पालिकाले खाता",
+        "message": "<div> \"पालिकाले खाता\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.529,
+        "lastSeen": 29.529,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.529
+        ]
+      },
+      {
+        "selector": "div.lay.k-v06 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v06.html",
+        "bbox": {
+          "x": 90.36,
+          "y": 1268.82,
+          "width": 588.46,
+          "height": 131.82
+        },
+        "time": 29.529,
+        "rect": {
+          "left": 90.36,
+          "top": 1268.82,
+          "right": 678.82,
+          "bottom": 1400.64,
+          "width": 588.46,
+          "height": 131.82
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "खोल्न सहयोग",
+        "message": "<div> \"खोल्न सहयोग\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.529,
+        "lastSeen": 29.529,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.529
+        ]
+      },
+      {
+        "selector": "#sb5_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 230.52,
+          "y": 1573,
+          "width": 618.96,
+          "height": 61
+        },
+        "time": 29.529,
+        "rect": {
+          "left": 230.52,
+          "top": 1573,
+          "right": 849.48,
+          "bottom": 1634,
+          "width": 618.96,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "बैंक खाता छैन भने स्थानीय तहले",
+        "message": "<div> \"बैंक खाता छैन भने स्थानीय तहले\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.529,
+        "lastSeen": 29.529,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.529
+        ]
+      },
+      {
+        "selector": "div.lay.k-v07 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v07.html",
+        "bbox": {
+          "x": 85.44,
+          "y": 1154.14,
+          "width": 305.49,
+          "height": 133.27
+        },
+        "time": 34.898,
+        "rect": {
+          "left": 85.44,
+          "top": 1154.14,
+          "right": 390.93,
+          "bottom": 1287.41,
+          "width": 305.49,
+          "height": 133.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "साइटमै",
+        "message": "<div> \"साइटमै\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.898,
+        "lastSeen": 34.898,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.898
+        ]
+      },
+      {
+        "selector": "div.lay.k-v07 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v07.html",
+        "bbox": {
+          "x": 85.44,
+          "y": 1273.88,
+          "width": 448.44,
+          "height": 133.27
+        },
+        "time": 34.898,
+        "rect": {
+          "left": 85.44,
+          "top": 1273.88,
+          "right": 533.88,
+          "bottom": 1407.15,
+          "width": 448.44,
+          "height": 133.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "सेवा शिविर",
+        "message": "<div> \"सेवा शिविर\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.898,
+        "lastSeen": 34.898,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.898
+        ]
+      },
+      {
+        "selector": "#sb6_1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 293.3,
+          "y": 1573,
+          "width": 493.4,
+          "height": 61
+        },
+        "time": 34.898,
+        "rect": {
+          "left": 293.3,
+          "top": 1573,
+          "right": 786.7,
+          "bottom": 1634,
+          "width": 493.4,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "सेवा शिविर चलाउन सक्छ।",
+        "message": "<div> \"सेवा शिविर चलाउन सक्छ।\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.898,
+        "lastSeen": 34.898,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.898
+        ]
+      },
+      {
+        "selector": "#sb8_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 268.81,
+          "y": 1573.14,
+          "width": 542.36,
+          "height": 61
+        },
+        "time": 40.267,
+        "rect": {
+          "left": 268.81,
+          "top": 1573.14,
+          "right": 811.17,
+          "bottom": 1634.14,
+          "width": 542.36,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "सुझाव: आफ्नो एटिएम कार्ड र",
+        "message": "<div> \"सुझाव: आफ्नो एटिएम कार्ड र\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.267,
+        "lastSeen": 40.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.267
+        ]
+      },
+      {
+        "selector": "div.end-tag",
+        "dataAttributes": {
+          "data-fx": "up",
+          "data-t": "0.75",
+          "data-d": "0.45"
+        },
+        "sourceFile": "compositions/v10.html",
+        "bbox": {
+          "x": 231.06,
+          "y": 781.87,
+          "width": 617.86,
+          "height": 59.46
+        },
+        "time": 45.636,
+        "rect": {
+          "left": 231.06,
+          "top": 781.87,
+          "right": 848.92,
+          "bottom": 841.33,
+          "width": 617.86,
+          "height": 59.46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "निर्माण व्यवसायको डिजिटल साथी",
+        "message": "<div> \"निर्माण व्यवसायको डिजिटल साथी\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.636,
+        "lastSeen": 45.636,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.636
+        ]
+      },
+      {
+        "selector": "div.lay.k-v10 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/v10.html",
+        "bbox": {
+          "x": 96.57,
+          "y": 1145.63,
+          "width": 497.94,
+          "height": 130
+        },
+        "time": 45.636,
+        "rect": {
+          "left": 96.57,
+          "top": 1145.63,
+          "right": 594.51,
+          "bottom": 1275.63,
+          "width": 497.94,
+          "height": 130
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "फलो + शेयर",
+        "message": "<div> \"फलो + शेयर\" is outside the safe area: TikTok (left and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.636,
+        "lastSeen": 45.636,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.636
+        ]
+      },
+      {
+        "selector": "#sb9_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 277.22,
+          "y": 1573,
+          "width": 525.56,
+          "height": 61
+        },
+        "time": 45.636,
+        "rect": {
+          "left": 277.22,
+          "top": 1573,
+          "right": 802.78,
+          "bottom": 1634,
+          "width": 525.56,
+          "height": 61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "यस्तै जानकारीका लागि पेज",
+        "message": "<div> \"यस्तै जानकारीका लागि पेज\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.636,
+        "lastSeen": 45.636,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.636
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 0.54,
+        "selector": "div.lay.k-v01 > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 87.53,
+          "top": 1140.59,
+          "right": 319.49,
+          "bottom": 1285.14,
+          "width": 231.96,
+          "height": 144.55
+        },
+        "containerSelector": "div.lay.k-v01 > div:nth-of-type(1) > div:nth-of-type(6) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "text": "नगद",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-fx": "wpop",
+          "data-t": "0.40",
+          "data-d": "0.5"
+        },
+        "sourceFile": "compositions/v01.html",
+        "bbox": {
+          "x": 87.53,
+          "y": 1140.59,
+          "width": 231.96,
+          "height": 144.55
+        },
+        "firstSeen": 0.54,
+        "lastSeen": 0.54,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.54
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.684,
+        "selector": "#o1",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -191.07,
+          "top": 206.55,
+          "right": 488.93,
+          "bottom": 886.55,
+          "width": 680,
+          "height": 680
+        },
+        "containerSelector": "#main",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 191.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -191.07,
+          "y": 206.55,
+          "width": 680,
+          "height": 680
+        },
+        "firstSeen": 2.684,
+        "lastSeen": 45.636,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.684,
+          8.053,
+          40.267,
+          45.636
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 2.684,
+        "selector": "#o2",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 612.26,
+          "top": 872.86,
+          "right": 1292.26,
+          "bottom": 1552.86,
+          "width": 680,
+          "height": 680
+        },
+        "containerSelector": "#main",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 212.26
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 612.26,
+          "y": 872.86,
+          "width": 680,
+          "height": 680
+        },
+        "firstSeen": 2.684,
+        "lastSeen": 45.636,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.684,
+          8.053,
+          13.422,
+          34.898,
+          40.267,
+          45.636
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.053,
+        "selector": "div.lay.k-v02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -324.57,
+          "top": 287.79,
+          "right": -12.52,
+          "bottom": 1152.8,
+          "width": 312.05,
+          "height": 865.01
+        },
+        "containerSelector": "div.lay.k-v02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 80.09,
+          "top": 410.36,
+          "right": 999.91,
+          "bottom": 1030.23,
+          "width": 919.82,
+          "height": 619.88
+        },
+        "overflow": {
+          "left": 404.66,
+          "top": 122.57,
+          "bottom": 122.57
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v02.html",
+        "bbox": {
+          "x": -324.57,
+          "y": 287.79,
+          "width": 312.05,
+          "height": 865.01
+        },
+        "firstSeen": 8.053,
+        "lastSeen": 8.053,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.053
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 8.053,
+        "selector": "div.lay.k-v02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 490.78,
+          "top": 921.03,
+          "right": 751.18,
+          "bottom": 1181.43,
+          "width": 260.4,
+          "height": 260.4
+        },
+        "containerSelector": "div.lay.k-v02 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 80.09,
+          "top": 410.36,
+          "right": 999.91,
+          "bottom": 1030.23,
+          "width": 919.82,
+          "height": 619.88
+        },
+        "overflow": {
+          "bottom": 151.2
+        },
+        "dataAttributes": {
+          "data-fx": "ring",
+          "data-t": "0.45",
+          "data-d": "0.9"
+        },
+        "sourceFile": "compositions/v02.html",
+        "bbox": {
+          "x": 490.78,
+          "y": 921.03,
+          "width": 260.4,
+          "height": 260.4
+        },
+        "firstSeen": 8.053,
+        "lastSeen": 8.053,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.053
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.422,
+        "selector": "div.lay.k-v03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -359.46,
+          "top": 332.58,
+          "right": -34.81,
+          "bottom": 1111.17,
+          "width": 324.64,
+          "height": 778.59
+        },
+        "containerSelector": "div.lay.k-v03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 61.58,
+          "top": 442.81,
+          "right": 1018.42,
+          "bottom": 1000.95,
+          "width": 956.83,
+          "height": 558.14
+        },
+        "overflow": {
+          "left": 421.04,
+          "top": 110.23,
+          "bottom": 110.22
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v03.html",
+        "bbox": {
+          "x": -359.46,
+          "y": 332.58,
+          "width": 324.64,
+          "height": 778.59
+        },
+        "firstSeen": 13.422,
+        "lastSeen": 18.791,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.422,
+          18.791
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.422,
+        "selector": "div.lay.k-v03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 555.95,
+          "top": 1036.83,
+          "right": 645.65,
+          "bottom": 1126.53,
+          "width": 89.7,
+          "height": 89.7
+        },
+        "containerSelector": "div.lay.k-v03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 61.58,
+          "top": 442.81,
+          "right": 1018.42,
+          "bottom": 1000.95,
+          "width": 956.83,
+          "height": 558.14
+        },
+        "overflow": {
+          "bottom": 125.58
+        },
+        "dataAttributes": {
+          "data-fx": "ring",
+          "data-t": "1.40",
+          "data-d": "0.9"
+        },
+        "sourceFile": "compositions/v03.html",
+        "bbox": {
+          "x": 555.95,
+          "y": 1036.83,
+          "width": 89.7,
+          "height": 89.7
+        },
+        "firstSeen": 13.422,
+        "lastSeen": 13.422,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.422
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 24.16,
+        "selector": "div.lay.k-v05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 748.01,
+          "top": 267.86,
+          "right": 1056.49,
+          "bottom": 1170.34,
+          "width": 308.49,
+          "height": 902.48
+        },
+        "containerSelector": "div.lay.k-v05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 85.32,
+          "top": 395.77,
+          "right": 994.68,
+          "bottom": 1042.43,
+          "width": 909.36,
+          "height": 646.66
+        },
+        "overflow": {
+          "right": 61.81,
+          "top": 127.91,
+          "bottom": 127.91
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v05.html",
+        "bbox": {
+          "x": 748.01,
+          "y": 267.86,
+          "width": 308.49,
+          "height": 902.48
+        },
+        "firstSeen": 24.16,
+        "lastSeen": 24.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.16
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 29.529,
+        "selector": "div.lay.k-v06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1110.76,
+          "top": 499.93,
+          "right": 1422.76,
+          "bottom": 936.28,
+          "width": 312,
+          "height": 436.35
+        },
+        "containerSelector": "div.lay.k-v06 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 80.14,
+          "top": 561.25,
+          "right": 999.85,
+          "bottom": 874.97,
+          "width": 919.71,
+          "height": 313.72
+        },
+        "overflow": {
+          "right": 422.91,
+          "top": 61.32,
+          "bottom": 61.31
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v06.html",
+        "bbox": {
+          "x": 1110.76,
+          "y": 499.93,
+          "width": 312,
+          "height": 436.35
+        },
+        "firstSeen": 29.529,
+        "lastSeen": 29.529,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.529
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 34.898,
+        "selector": "div.lay.k-v07 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1142.7,
+          "top": 328.08,
+          "right": 1472.16,
+          "bottom": 1106.2,
+          "width": 329.46,
+          "height": 778.12
+        },
+        "containerSelector": "div.lay.k-v07 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 54.44,
+          "top": 438.2,
+          "right": 1025.56,
+          "bottom": 996.08,
+          "width": 971.11,
+          "height": 557.87
+        },
+        "overflow": {
+          "right": 446.6,
+          "top": 110.12,
+          "bottom": 110.12
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v07.html",
+        "bbox": {
+          "x": 1142.7,
+          "y": 328.08,
+          "width": 329.46,
+          "height": 778.12
+        },
+        "firstSeen": 34.898,
+        "lastSeen": 34.898,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.898
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 40.267,
+        "selector": "div.lay.k-v09 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -295.67,
+          "top": 431.85,
+          "right": 5.95,
+          "bottom": 1022.23,
+          "width": 301.62,
+          "height": 590.38
+        },
+        "containerSelector": "div.lay.k-v09 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 95.45,
+          "top": 515.19,
+          "right": 984.55,
+          "bottom": 938.87,
+          "width": 889.1,
+          "height": 423.68
+        },
+        "overflow": {
+          "left": 391.12,
+          "top": 83.34,
+          "bottom": 83.36
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v09.html",
+        "bbox": {
+          "x": -295.67,
+          "y": 431.85,
+          "width": 301.62,
+          "height": 590.38
+        },
+        "firstSeen": 40.267,
+        "lastSeen": 40.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.267
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 40.267,
+        "selector": "div.lay.k-v09 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 78.29,
+          "top": 651.48,
+          "right": 870.58,
+          "bottom": 754.19,
+          "width": 792.29,
+          "height": 102.71
+        },
+        "containerSelector": "div.lay.k-v09 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 95.45,
+          "top": 515.19,
+          "right": 984.55,
+          "bottom": 938.87,
+          "width": 889.1,
+          "height": 423.68
+        },
+        "overflow": {
+          "left": 17.16
+        },
+        "dataAttributes": {
+          "data-fx": "left",
+          "data-t": "0.30",
+          "data-d": "0.5"
+        },
+        "sourceFile": "compositions/v09.html",
+        "bbox": {
+          "x": 78.29,
+          "y": 651.48,
+          "width": 792.29,
+          "height": 102.71
+        },
+        "firstSeen": 40.267,
+        "lastSeen": 40.267,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.267
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 45.636,
+        "selector": "div.lay.k-v10 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -45.15,
+          "top": 269.25,
+          "right": 248.85,
+          "bottom": 1169.4,
+          "width": 293.99,
+          "height": 900.15
+        },
+        "containerSelector": "div.lay.k-v10 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 106.65,
+          "top": 396.83,
+          "right": 973.35,
+          "bottom": 1041.82,
+          "width": 866.71,
+          "height": 644.99
+        },
+        "overflow": {
+          "left": 151.8,
+          "top": 127.58,
+          "bottom": 127.58
+        },
+        "dataAttributes": {
+          "data-fx": "shine",
+          "data-t": "0.60",
+          "data-d": "1.3"
+        },
+        "sourceFile": "compositions/v10.html",
+        "bbox": {
+          "x": -45.15,
+          "y": 269.25,
+          "width": 293.99,
+          "height": 900.15
+        },
+        "firstSeen": 45.636,
+        "lastSeen": 45.636,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.636
+        ]
+      }
+    ],
+    "duration": 48.32,
+    "samples": [
+      2.684,
+      8.053,
+      13.422,
+      18.791,
+      24.16,
+      29.529,
+      34.898,
+      40.267,
+      45.636
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 37,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.684,
+      13.422,
+      24.16,
+      34.898,
+      45.636
+    ],
+    "checked": 61,
+    "passed": 61
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 387
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
